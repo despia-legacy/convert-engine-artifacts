@@ -41,8 +41,8 @@ case "$PLATFORM" in
       printf '#!/bin/sh\ncase "$*" in *--exists*|*--modversion*|*--atleast*) exit 1;; esac\nexit 0\n' > "$SHIM/pkg-config"
       chmod +x "$SHIM/autoreconf" "$SHIM/pkg-config"; export PATH="$SHIM:$PATH"
     fi
-    # GNU sed 4.9 (gnu.org, sha256 6e226b73...5181) built from source on the lane: the stock BSD sed is refused by the upstream script.
-    export SED=${SED:-$WORK/../tools/gnu/bin/sed}
+    # GNU sed 4.9 (gnu.org, sha256 6e226b73...5181) built from source: the stock BSD sed is refused by the upstream script.
+    export SED=${SED:?set SED to a GNU sed 4.9 binary}
     ./ios.sh --xcframework --enable-lib-ios-videotoolbox --enable-lib-ios-audiotoolbox --enable-lib-ios-zlib \
       --no-ffmpeg-kit-protocols $DESPIA_LIBS --disable-arch-arm64-mac-catalyst --disable-arch-arm64e --disable-arch-x86-64 \
       --disable-arch-x86-64-mac-catalyst --jobs="$(sysctl -n hw.ncpu)" -f ;;
