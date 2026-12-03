@@ -1,0 +1,17 @@
+Libraries of the `captions` build of the FFmpeg engine (text rendering for drawtext, subtitles and ass).
+They are linked into the FFmpeg libraries of an app that installs the engine with variant "captions". The `min` variant links none of them.
+
+Portions of this software are copyright (c) The FreeType Project (www.freetype.org). All rights reserved.
+  FreeType 2.14.3 is used under the FreeType License (FTL), notices/freetype-FTL.txt. The GPLv2 alternative is not used.
+
+HarfBuzz 14.2.1: copyright Google, Inc. and the other authors named in its COPYING, "Old MIT" licence, notices/harfbuzz-MIT.txt.
+libass 0.17.4: copyright the libass contributors, ISC licence, notices/libass-ISC.txt.
+GNU FriBidi 1.0.16: LGPL-2.1-or-later, notices/fribidi-LGPL-2.1.txt.
+libpng 1.6.58: PNG Reference Library License v2, notices/libpng-PNG-2.txt.
+GNU libiconv 1.17 (Android only; iOS uses the system library): the library part is LGPL-2.1-or-later, notices/libiconv-LGPL-2.1.txt.
+
+The exact source of each library and the build recipe are on the page named by the written offer (notices/source-offer.txt),
+which links the upstream repository at the exact ref and commit of each. The FFmpeg libraries ship as dynamic libraries,
+so a person can rebuild them from that source and replace them.
+
+Android has no system font provider: pass fontsdir= (subtitles, ass) and fontfile= (drawtext). A font the app bundles must be one it may redistribute.

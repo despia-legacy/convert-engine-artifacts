@@ -1,0 +1,14 @@
+This app can process audio and video with FFmpegKitNext (arthenica/ffmpeg-kit-next), release v9.0.2
+(commit 9f04bf1e3c97def70b98e198cb80a57b43ef5b45).
+
+Copyright (c) 2018-2026 Taner Sener and the FFmpegKitNext contributors.
+
+FFmpegKitNext is free software licensed under the GNU Lesser General Public License, version 3 or (at your option)
+any later version. The licence text is below. FFmpegKitNext is linked as dynamic libraries (iOS dynamic
+frameworks, Android shared objects): you may replace them with your own build of the same source.
+
+The libraries in this app are built without GPL or non-free components: no --enable-gpl, no --enable-nonfree, no
+libx264, no libx265, no FFmpeg native AAC encoder. H.264, HEVC and AAC encoding use the encoders of the device's
+operating system.
+
+The feature that ships these libraries is installed by the developer of this app, as an option, at their own risk.

@@ -1,0 +1,9 @@
+This repository holds prebuilt binaries. It has no single licence: each directory is under the licence of the
+software it contains.
+
+  whisper/            whisper.cpp 1.9.6 and ggml, MIT License. Text: whisper/v1.9.6/LICENSE
+  ffmpegkit/          FFmpegKitNext 9.0.2 and FFmpeg n9.0.2, GNU Lesser General Public License, version 3 or (at your option)
+                      any later version, built without GPL or non-free components. Texts and the licences of the libraries
+                      linked into the "captions" build: ffmpegkit/v9.0.2/notices/
+
+See NOTICE for the copyright holders and where the source of each binary is.

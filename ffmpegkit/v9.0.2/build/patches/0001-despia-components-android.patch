@@ -1,0 +1,17 @@
+diff --git a/scripts/android/ffmpeg.sh b/scripts/android/ffmpeg.sh
+index da177b8..f455ee5 100755
+--- a/scripts/android/ffmpeg.sh
++++ b/scripts/android/ffmpeg.sh
+@@ -363,6 +363,12 @@ if [ "$GPL_ENABLED" == "yes" ]; then
+   CONFIGURE_POSTFIX+=" --enable-gpl"
+ fi
+ 
++# Despia: the component allow-list (LGPL-3.0 only, platform encoders only, file protocol only). Appended last so that
++# it runs after every other option (configure applies options in order). Set by firstparty/ffmpeg/build/build.sh.
++if [[ -n ${DESPIA_COMPONENT_FLAGS} ]]; then
++  CONFIGURE_POSTFIX+=" ${DESPIA_COMPONENT_FLAGS}"
++fi
++
+ export LDFLAGS+=" -L${ANDROID_NDK_ROOT}/platforms/android-${API}/arch-$(get_toolchain_arch)/usr/lib"
+ 
+ # ALWAYS BUILD SHARED LIBRARIES

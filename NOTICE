@@ -1,0 +1,25 @@
+Binaries in this repository and where their source is.
+
+whisper/v1.9.6/android.aar and whisper/v1.9.6/ios.xcframeworks.zip
+  whisper.cpp v1.9.6 (https://github.com/ggml-org/whisper.cpp, tag v1.9.6) with ggml.
+  Copyright (c) 2023-2026 The ggml authors. MIT License: whisper/v1.9.6/LICENSE.
+  Source: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz
+
+ffmpegkit/v9.0.2/android/{min,captions}.aar and ffmpegkit/v9.0.2/ios/{min,captions}.zip
+  FFmpegKitNext release v9.0.2 (https://github.com/arthenica/ffmpeg-kit-next, commit 9f04bf1e3c97def70b98e198cb80a57b43ef5b45)
+    Copyright (c) 2018-2026 Taner Sener and the FFmpegKitNext contributors. LGPL-3.0-or-later.
+  FFmpeg n9.0.2 (https://github.com/arthenica/FFmpeg, commit 946fcce07b6dcd0331c8cc609192aeff5e1924f8)
+    Copyright (c) the FFmpeg developers. LGPL-3.0-or-later (built with --enable-version3, without --enable-gpl and
+    --enable-nonfree). FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
+  The "captions" build also links FreeType 2.14.3 (FTL), HarfBuzz 14.2.1 (Old MIT), libass 0.17.4 (ISC), GNU FriBidi
+  1.0.16 (LGPL-2.1-or-later), libpng 1.6.58 (PNG Reference Library License v2) and, on Android, GNU libiconv 1.17
+  (library part LGPL-2.1-or-later). Licence texts and credits: ffmpegkit/v9.0.2/notices/.
+
+  Corresponding source (the exact tarballs, public):
+    https://codeload.github.com/arthenica/ffmpeg-kit-next/tar.gz/9f04bf1e3c97def70b98e198cb80a57b43ef5b45
+      sha256 cac8fd7edad24da9c10ce5c8ae5143b1e16a3216debee992de9d0f390ea6447c, 2632715 bytes
+    https://codeload.github.com/arthenica/FFmpeg/tar.gz/946fcce07b6dcd0331c8cc609192aeff5e1924f8
+      sha256 0aa2b1de2a5698b20a23e93d539a9a8e82ca0117496c5bdf05d198805f42bb3b, 17333895 bytes
+  The scripts, flags and patches that produced the binaries from that source (build.sh, flags.py, allowlist.json,
+  patches/, UPSTREAM) are in ffmpegkit/v9.0.2/build/. The libraries are dynamic libraries: you can rebuild them from this
+  source and replace them in an app.

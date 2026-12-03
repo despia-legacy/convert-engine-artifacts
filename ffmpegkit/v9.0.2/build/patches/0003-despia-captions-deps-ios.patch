@@ -1,0 +1,101 @@
+diff --git a/scripts/apple/freetype.sh b/scripts/apple/freetype.sh
+index 2394ea0..836a04e 100755
+--- a/scripts/apple/freetype.sh
++++ b/scripts/apple/freetype.sh
+@@ -3,8 +3,6 @@
+ # UPDATE BUILD FLAGS
+ export LIBPNG_CFLAGS="-I${LIB_INSTALL_BASE}/libpng/include"
+ export LIBPNG_LIBS="-L${LIB_INSTALL_BASE}/libpng/lib"
+-export BROTLI_CFLAGS="$(pkg-config --cflags libbrotlidec 2>>"${BASEDIR}"/build.log)" || return 1
+-export BROTLI_LIBS="$(pkg-config --libs --static libbrotlidec 2>>"${BASEDIR}"/build.log)" || return 1
+ 
+ # ALWAYS CLEAN THE PREVIOUS BUILD
+ make distclean 2>/dev/null 1>/dev/null
+@@ -25,7 +23,7 @@ overwrite_file "${FFMPEG_KIT_TMPDIR}"/source/config/config.sub "${BASEDIR}"/src/
+   --with-pic \
+   --with-zlib \
+   --with-png \
+-  --with-brotli=yes \
++  --with-brotli=no \
+   --with-sysroot="${SDK_PATH}" \
+   --without-harfbuzz \
+   --without-bzip2 \
+diff --git a/scripts/apple/libass.sh b/scripts/apple/libass.sh
+index c40df9e..81c7109 100755
+--- a/scripts/apple/libass.sh
++++ b/scripts/apple/libass.sh
+@@ -27,7 +27,8 @@ fi
+   --disable-fast-install \
+   --disable-test \
+   --disable-profile \
+-  --disable-coretext \
++  --enable-coretext \
++  --disable-fontconfig \
+   ${ASM_OPTIONS} \
+   --host="${HOST}" || return 1
+ 
+diff --git a/scripts/function-apple.sh b/scripts/function-apple.sh
+index c193172..72038e6 100755
+--- a/scripts/function-apple.sh
++++ b/scripts/function-apple.sh
+@@ -1426,7 +1426,7 @@ URL: https://freetype.org
+ Description: A free, high-quality, and portable font engine.
+ Version: ${FREETYPE_VERSION}
+ Requires: libpng
+-Requires.private: zlib, libbrotlidec
++Requires.private: zlib
+ Libs: -L\${libdir} -lfreetype
+ Libs.private:
+ Cflags: -I\${includedir}/freetype2
+diff --git a/scripts/function.sh b/scripts/function.sh
+index 61e3d2f..b800a04 100755
+--- a/scripts/function.sh
++++ b/scripts/function.sh
+@@ -1421,10 +1421,10 @@ set_library() {
+     set_library "freetype" $2
+     ;;
+   freetype)
++    # Despia: no brotli (WOFF2), so no libjxl.
+     ENABLED_LIBRARIES[LIBRARY_FREETYPE]=$2
+     set_virtual_library "zlib" $2
+     set_library "libpng" $2
+-    set_library "libjxl" $2
+     ;;
+   fribidi)
+     ENABLED_LIBRARIES[LIBRARY_FRIBIDI]=$2
+@@ -1454,12 +1454,10 @@ set_library() {
+     ENABLED_LIBRARIES[LIBRARY_LIBAOM]=$2
+     ;;
+   libass)
++    # Despia: no fontconfig, expat or libuuid (libass uses CoreText on Apple and explicit font directories on Android).
+     ENABLED_LIBRARIES[LIBRARY_LIBASS]=$2
+-    ENABLED_LIBRARIES[LIBRARY_EXPAT]=$2
+-    set_virtual_library "libuuid" $2
+     set_library "freetype" $2
+     set_library "fribidi" $2
+-    set_library "fontconfig" $2
+     set_library "harfbuzz" $2
+     set_virtual_library "libiconv" $2
+     ;;
+diff --git a/scripts/main-ios.sh b/scripts/main-ios.sh
+index 5adbdea..65dd523 100755
+--- a/scripts/main-ios.sh
++++ b/scripts/main-ios.sh
+@@ -56,7 +56,7 @@ while [ ${#enabled_library_list[@]} -gt $completed ]; do
+       fi
+       ;;
+     freetype)
+-      if [[ $OK_libpng -eq 1 ]] && [[ $OK_libjxl -eq 1 ]]; then
++      if [[ $OK_libpng -eq 1 ]]; then
+         run=1
+       fi
+       ;;
+@@ -76,7 +76,7 @@ while [ ${#enabled_library_list[@]} -gt $completed ]; do
+       fi
+       ;;
+     libass)
+-      if [[ $OK_expat -eq 1 ]] && [[ $OK_freetype -eq 1 ]] && [[ $OK_fribidi -eq 1 ]] && [[ $OK_fontconfig -eq 1 ]] && [[ $OK_libpng -eq 1 ]] && [[ $OK_harfbuzz -eq 1 ]]; then
++      if [[ $OK_freetype -eq 1 ]] && [[ $OK_fribidi -eq 1 ]] && [[ $OK_libpng -eq 1 ]] && [[ $OK_harfbuzz -eq 1 ]]; then
+         run=1
+       fi
+       ;;

@@ -1,0 +1,99 @@
+diff --git a/scripts/android/freetype.sh b/scripts/android/freetype.sh
+index 9a676ad..56bc9bd 100755
+--- a/scripts/android/freetype.sh
++++ b/scripts/android/freetype.sh
+@@ -3,8 +3,6 @@
+ # UPDATE BUILD FLAGS
+ export LIBPNG_CFLAGS="-I${LIB_INSTALL_BASE}/libpng/include"
+ export LIBPNG_LIBS="-L${LIB_INSTALL_BASE}/libpng/lib"
+-export BROTLI_CFLAGS="$(pkg-config --cflags libbrotlidec 2>>"${BASEDIR}"/build.log)" || return 1
+-export BROTLI_LIBS="$(pkg-config --libs --static libbrotlidec 2>>"${BASEDIR}"/build.log)" || return 1
+ 
+ # ALWAYS CLEAN THE PREVIOUS BUILD
+ make distclean 2>/dev/null 1>/dev/null
+@@ -21,7 +19,7 @@ fi
+   --with-pic \
+   --with-zlib \
+   --with-png \
+-  --with-brotli=yes \
++  --with-brotli=no \
+   --with-sysroot="${ANDROID_SYSROOT}" \
+   --without-harfbuzz \
+   --without-bzip2 \
+diff --git a/scripts/android/libass.sh b/scripts/android/libass.sh
+index 28de06f..893ea2e 100755
+--- a/scripts/android/libass.sh
++++ b/scripts/android/libass.sh
+@@ -34,6 +34,7 @@ fi
+   --disable-test \
+   --disable-profile \
+   --disable-coretext \
++  --disable-fontconfig \
+   ${ASM_OPTIONS} \
+   --host="${HOST}" || return 1
+ 
+diff --git a/scripts/function-android.sh b/scripts/function-android.sh
+index e872b1f..ac36a73 100755
+--- a/scripts/function-android.sh
++++ b/scripts/function-android.sh
+@@ -573,7 +573,7 @@ URL: https://freetype.org
+ Description: A free, high-quality, and portable font engine.
+ Version: ${FREETYPE_VERSION}
+ Requires: libpng
+-Requires.private: zlib, libbrotlidec
++Requires.private: zlib
+ Libs: -L\${libdir} -lfreetype
+ Libs.private:
+ Cflags: -I\${includedir}/freetype2
+diff --git a/scripts/function.sh b/scripts/function.sh
+index 61e3d2f..b800a04 100755
+--- a/scripts/function.sh
++++ b/scripts/function.sh
+@@ -1421,10 +1421,10 @@ set_library() {
+     set_library "freetype" $2
+     ;;
+   freetype)
++    # Despia: no brotli (WOFF2), so no libjxl.
+     ENABLED_LIBRARIES[LIBRARY_FREETYPE]=$2
+     set_virtual_library "zlib" $2
+     set_library "libpng" $2
+-    set_library "libjxl" $2
+     ;;
+   fribidi)
+     ENABLED_LIBRARIES[LIBRARY_FRIBIDI]=$2
+@@ -1454,12 +1454,10 @@ set_library() {
+     ENABLED_LIBRARIES[LIBRARY_LIBAOM]=$2
+     ;;
+   libass)
++    # Despia: no fontconfig, expat or libuuid (libass uses CoreText on Apple and explicit font directories on Android).
+     ENABLED_LIBRARIES[LIBRARY_LIBASS]=$2
+-    ENABLED_LIBRARIES[LIBRARY_EXPAT]=$2
+-    set_virtual_library "libuuid" $2
+     set_library "freetype" $2
+     set_library "fribidi" $2
+-    set_library "fontconfig" $2
+     set_library "harfbuzz" $2
+     set_virtual_library "libiconv" $2
+     ;;
+diff --git a/scripts/main-android.sh b/scripts/main-android.sh
+index 698fdbd..67f9441 100755
+--- a/scripts/main-android.sh
++++ b/scripts/main-android.sh
+@@ -59,7 +59,7 @@ while [ ${#enabled_library_list[@]} -gt $completed ]; do
+       fi
+       ;;
+     freetype)
+-      if [[ $OK_libpng -eq 1 ]] && [[ $OK_libjxl -eq 1 ]]; then
++      if [[ $OK_libpng -eq 1 ]]; then
+         run=1
+       fi
+       ;;
+@@ -79,7 +79,7 @@ while [ ${#enabled_library_list[@]} -gt $completed ]; do
+       fi
+       ;;
+     libass)
+-      if [[ $OK_libuuid -eq 1 ]] && [[ $OK_expat -eq 1 ]] && [[ $OK_libiconv -eq 1 ]] && [[ $OK_freetype -eq 1 ]] && [[ $OK_fribidi -eq 1 ]] && [[ $OK_fontconfig -eq 1 ]] && [[ $OK_libpng -eq 1 ]] && [[ $OK_harfbuzz -eq 1 ]]; then
++      if [[ $OK_libiconv -eq 1 ]] && [[ $OK_freetype -eq 1 ]] && [[ $OK_fribidi -eq 1 ]] && [[ $OK_libpng -eq 1 ]] && [[ $OK_harfbuzz -eq 1 ]]; then
+         run=1
+       fi
+       ;;

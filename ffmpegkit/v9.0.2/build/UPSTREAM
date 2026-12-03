@@ -1,0 +1,6 @@
+repo=https://github.com/arthenica/ffmpeg-kit-next
+tag=v9.0.2
+commit=9f04bf1e3c97def70b98e198cb80a57b43ef5b45
+ffmpeg_repo=https://github.com/arthenica/FFmpeg
+ffmpeg_tag=n9.0.2
+ffmpeg_commit=946fcce07b6dcd0331c8cc609192aeff5e1924f8
