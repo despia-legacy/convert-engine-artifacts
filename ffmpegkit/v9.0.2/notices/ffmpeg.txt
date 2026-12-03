@@ -1,6 +1,6 @@
 This software uses code of FFmpeg (https://ffmpeg.org) licensed under the LGPLv3, release n9.0.2
 (arthenica/FFmpeg tag n9.0.2, commit 946fcce07b6dcd0331c8cc609192aeff5e1924f8), and its source can be downloaded
-through the source offer in this file.
+through the written offer in the NOTICE file at the root of this repository.
 
 Copyright (c) the FFmpeg developers. FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
 

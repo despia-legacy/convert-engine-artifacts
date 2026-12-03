@@ -1,11 +1,10 @@
 #!/bin/bash
-# Builds the FFmpegKitNext artefact for one platform and variant from the upstream tag in UPSTREAM, with the Despia
-# component allow-list (allowlist.json) and writes the proof files beside it. Runs on a build host, never the Pro:
-#   android: an OVH slot (ovh-take.sh), x86_64 Linux, Android NDK r27d, JDK 17, the Android SDK
-#   ios:     an M4 lane (ios-lane.sh), Xcode, autoconf/automake/libtool/pkg-config/nasm (brew) on the lane
+# Builds the FFmpegKitNext artefact for one platform and variant from the upstream tag in UPSTREAM, with the
+# component allow-list (allowlist.json) and writes the proof files beside it. Needs:
+#   android: x86_64 Linux, Android NDK r27d, JDK 17, the Android SDK
+#   ios:     macOS with Xcode, autoconf/automake/libtool/pkg-config/nasm
 # usage: build.sh <android|ios> <variant> <work-dir> <out-dir>
-# Writes <out-dir>: <platform>-<variant>.zip, components.json, strings.txt, SHA256SUMS, build.log, source/ (the
-# source offer bundle: the upstream trees and every fetched dependency source as built).
+# Writes <out-dir>: <platform>-<variant>.zip, components.json, strings.txt, SHA256SUMS, build.log.
 set -euo pipefail
 PLATFORM=${1:?platform} VARIANT=${2:?variant} WORK=${3:?work dir} OUT=${4:?out dir}
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -29,9 +28,9 @@ case "$PLATFORM" in
     ./android.sh --api-level=24 --enable-lib-android-media-codec --enable-lib-android-zlib --no-ffmpeg-kit-protocols $DESPIA_LIBS \
       --disable-arch-arm-v7a --disable-arch-x86 --jobs="$(nproc)" -f ;;
   ios)
-    # The lane Macs ship no autoconf, automake, libtool, pkg-config, GNU sed, meson or ninja. The captions variant builds
-    # external libraries from git sources (autoreconf/autogen and meson), so those tools must be on PATH (the build host
-    # installs them from release tarballs and pip, see the HANDOFF). For the min variant, which has no external library, the
+    # The build Macs ship no autoconf, automake, libtool, pkg-config, GNU sed, meson or ninja. The captions variant builds
+    # external libraries from git sources (autoreconf/autogen and meson), so those tools must be on PATH (install them from
+    # release tarballs and pip). For the min variant, which has no external library, the
     # older shim path remains: the autotools outputs of apple/ are generated on Linux (pregen-autotools.sh), autoreconf is a
     # no-op and pkg-config only answers the zlib flag queries.
     if ! command -v autoreconf >/dev/null 2>&1 || ! command -v pkg-config >/dev/null 2>&1; then

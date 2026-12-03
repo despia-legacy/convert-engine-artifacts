@@ -20,6 +20,22 @@ ffmpegkit/v9.0.2/android/{min,captions}.aar and ffmpegkit/v9.0.2/ios/{min,captio
       sha256 cac8fd7edad24da9c10ce5c8ae5143b1e16a3216debee992de9d0f390ea6447c, 2632715 bytes
     https://codeload.github.com/arthenica/FFmpeg/tar.gz/946fcce07b6dcd0331c8cc609192aeff5e1924f8
       sha256 0aa2b1de2a5698b20a23e93d539a9a8e82ca0117496c5bdf05d198805f42bb3b, 17333895 bytes
+
+  Corresponding source of the libraries linked into the "captions" build (public archives by commit, as fetched by the
+  kit's scripts/source.sh at the commit above; each is the arthenica fork the kit builds):
+    FreeType 2.14.3 (VER-2-14-3)  https://codeload.github.com/arthenica/freetype2/tar.gz/0a0221a1347e2f1e07c395263540026e9a0aa7c7
+      sha256 1c5cdef7a1e893acc706fb5b588e667423e05b646a31db445b878f3a6adf98a4, 2517929 bytes
+    GNU FriBidi 1.0.16 (v1.0.16)  https://codeload.github.com/arthenica/fribidi/tar.gz/68162babff4f39c4e2dc164a5e825af93bda9983
+      sha256 fa34a057a414c85f7e1f3c0fd717bc93d74d370ed474ef2feca90868b4938f72, 2144204 bytes
+    HarfBuzz 14.2.1 (14.2.1)  https://codeload.github.com/arthenica/harfbuzz/tar.gz/56feae4035bdd48f62ba2b8d8c16232d4d89b3a4
+      sha256 ff66aea9cfc2bf07819c2352fec4f2b4859257d33ca65e616dedb04346ec727b, 37425988 bytes
+    libass 0.17.4 (0.17.4)  https://codeload.github.com/arthenica/libass/tar.gz/bbb3c7f1570a4a021e52683f3fbdf74fe492ae84
+      sha256 93796cd47cc878220f3466352315888daba8a48d673cdd8c44350b26f516e064, 341875 bytes
+    GNU libiconv 1.17 (v1.17, Android only)  https://codeload.github.com/arthenica/libiconv/tar.gz/4b9c27bec873392533dd3ef309cd62962a644e18
+      sha256 f652b492c4107e3c887d78ae8bc1295dfecca53e932bac92f053fcd4b9a1ffa7, 4393969 bytes
+    libpng 1.6.58 (v1.6.58)  https://codeload.github.com/arthenica/libpng/tar.gz/3061454d980de7d53608f594194cfac722721d2a
+      sha256 a2569b7553971e36e86c8f75b9d1b5abbe92c436e05169afe3f0072e937f3536, 1593214 bytes
+
   The scripts, flags and patches that produced the binaries from that source (build.sh, flags.py, allowlist.json,
   patches/, UPSTREAM) are in ffmpegkit/v9.0.2/build/. The libraries are dynamic libraries: you can rebuild them from this
   source and replace them in an app.

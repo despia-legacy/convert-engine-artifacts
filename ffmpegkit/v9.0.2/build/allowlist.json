@@ -1,6 +1,6 @@
 {
  "schema": "despia.ffmpeg.allowlist/1",
- "note": "Every component the build compiles; nothing else exists (configure runs --disable-everything first). Read by flags.py (to build the configure line) and by check_build_policy.py (to compare the built component manifest). Names are FFmpeg component names at n9.0.2 (./configure --list-<kind>). buffer, abuffer, buffersink and abuffersink are not configurable: FFmpeg always builds them. Variant captions = min + external text libraries (libs: upstream ffmpeg-kit --enable-lib-<name>) + the filters drawtext, subtitles, ass. Each entry of libs must be in permitted_libs.",
+ "note": "Every component the build compiles; nothing else exists (configure runs --disable-everything first). Read by flags.py (to build the configure line) and by the build's policy check (to compare the built component manifest). Names are FFmpeg component names at n9.0.2 (./configure --list-<kind>). buffer, abuffer, buffersink and abuffersink are not configurable: FFmpeg always builds them. Variant captions = min + external text libraries (libs: upstream ffmpeg-kit --enable-lib-<name>) + the filters drawtext, subtitles, ass. Each entry of libs must be in permitted_libs.",
  "refused_configure_flags": [
   "--enable-gpl",
   "--enable-nonfree",
