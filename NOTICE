@@ -39,3 +39,5 @@ ffmpegkit/v9.0.2/android/{min,captions}.aar and ffmpegkit/v9.0.2/ios/{min,captio
   The scripts, flags and patches that produced the binaries from that source (build.sh, flags.py, allowlist.json,
   patches/, UPSTREAM) are in ffmpegkit/v9.0.2/build/. The libraries are dynamic libraries: you can rebuild them from this
   source and replace them in an app.
+  The published build.sh is the script that produced the binaries with its comments reworded and SED (a GNU sed 4.9) required
+  instead of defaulting to a path on the build machine; no command line differs.
