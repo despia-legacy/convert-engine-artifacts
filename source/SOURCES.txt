@@ -1,0 +1,12 @@
+Unmodified upstream source archives for the FFmpegKitNext v9.0.2 binaries (ffmpegkit/v9.0.2). Each file is the archive GitHub
+generates for the commit; the commit id is stamped inside the archive (tar pax header) and equals the upstream tag's commit.
+Upstream publishes no separate checksum for these archives; the sha256 below was computed from the downloaded bytes and equals
+the value recorded in NOTICE.
+
+ffmpeg-kit-next-9f04bf1e3c97def70b98e198cb80a57b43ef5b45.tar.gz
+  upstream: https://codeload.github.com/arthenica/ffmpeg-kit-next/tar.gz/9f04bf1e3c97def70b98e198cb80a57b43ef5b45  (tag v9.0.2)
+  sha256 cac8fd7edad24da9c10ce5c8ae5143b1e16a3216debee992de9d0f390ea6447c, 2632715 bytes
+
+FFmpeg-946fcce07b6dcd0331c8cc609192aeff5e1924f8.tar.gz
+  upstream: https://codeload.github.com/arthenica/FFmpeg/tar.gz/946fcce07b6dcd0331c8cc609192aeff5e1924f8  (tag n9.0.2)
+  sha256 0aa2b1de2a5698b20a23e93d539a9a8e82ca0117496c5bdf05d198805f42bb3b, 17333895 bytes
