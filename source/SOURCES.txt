@@ -10,3 +10,8 @@ ffmpeg-kit-next-9f04bf1e3c97def70b98e198cb80a57b43ef5b45.tar.gz
 FFmpeg-946fcce07b6dcd0331c8cc609192aeff5e1924f8.tar.gz
   upstream: https://codeload.github.com/arthenica/FFmpeg/tar.gz/946fcce07b6dcd0331c8cc609192aeff5e1924f8  (tag n9.0.2)
   sha256 0aa2b1de2a5698b20a23e93d539a9a8e82ca0117496c5bdf05d198805f42bb3b, 17333895 bytes
+
+fribidi-68162babff4f39c4e2dc164a5e825af93bda9983.tar.gz  (GNU FriBidi 1.0.16, LGPL-2.1-or-later; linked into the "captions" build)
+  upstream: https://codeload.github.com/arthenica/fribidi/tar.gz/68162babff4f39c4e2dc164a5e825af93bda9983  (tag v1.0.16; the commit is identical to
+            the commit of tag v1.0.16 of https://github.com/fribidi/fribidi)
+  sha256 fa34a057a414c85f7e1f3c0fd717bc93d74d370ed474ef2feca90868b4938f72, 2144204 bytes
