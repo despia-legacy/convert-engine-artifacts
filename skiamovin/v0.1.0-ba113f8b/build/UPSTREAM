@@ -1,0 +1,8 @@
+repo=https://github.com/seanghay/skiamovin
+version=0.1.0
+commit=ba113f8bb78074e94732e7cde3f351f48fcba0da
+licence=MIT (LICENSE in this directory)
+skia=https://github.com/rust-skia/skia tag m157.2 commit 6a8fe80eadfac737c12e64229a1b9530bc78f3d1 (prebuilt Skia, via the skia-bindings 0.157.0 / skia-safe 0.157.0 crates)
+emscripten=4.0.7 (emsdk, emcc 4.0.7 8dc91db45bf96c174531006839472a3924d105aa)
+rust=1.99.0 (rustup, rust-toolchain.toml of the repo), target wasm32-unknown-emscripten
+node_for_tsc=24.19.0 (the node bundled with emsdk 4.0.7)

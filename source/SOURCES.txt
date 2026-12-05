@@ -19,3 +19,18 @@ fribidi-68162babff4f39c4e2dc164a5e825af93bda9983.tar.gz  (GNU FriBidi 1.0.16, LG
 libiconv-4b9c27bec873392533dd3ef309cd62962a644e18.tar.gz  (GNU libiconv 1.17, library part LGPL-2.1-or-later; linked statically into the Android "captions" build only)
   upstream: https://codeload.github.com/arthenica/libiconv/tar.gz/4b9c27bec873392533dd3ef309cd62962a644e18  (tag v1.17)
   sha256 f652b492c4107e3c887d78ae8bc1295dfecca53e932bac92f053fcd4b9a1ffa7, 4393969 bytes
+
+Skiamovin web build (skiamovin/v0.1.0-ba113f8b). Every component is permissive, so these are pins, not archives:
+  skiamovin   https://github.com/seanghay/skiamovin  commit ba113f8bb78074e94732e7cde3f351f48fcba0da
+  Skia        https://github.com/rust-skia/skia  tag m157.2  commit 6a8fe80eadfac737c12e64229a1b9530bc78f3d1
+  Skia DEPS at that commit (the third-party commits the prebuilt Skia was built from):
+    expat          https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git@a70841d9ffa64ddde29ab824ed6305035ebe4c47
+    freetype       https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@37515cf56ba3349656049edbed89ffc6f6466f2d
+    harfbuzz       https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git@12ee77ee00514c442bcd28f9aa9d56b708c37382
+    icu            https://chromium.googlesource.com/chromium/deps/icu.git@2a51536dfb3b448bdf3dae70c782ea2879c90904
+    libjpeg-turbo  https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git@640f254ad0fa03f6b1f29f89b7dd9366f2f6e533
+    libpng         https://skia.googlesource.com/third_party/libpng.git@3061454d980de7d53608f594194cfac722721d2a
+    libwebp        https://chromium.googlesource.com/webm/libwebp.git@68dd1c3040d500f56fe7ffb754b1813fb64b5887
+    wuffs          https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git@7411f488fe2e2c205c3d3b3d28638b7356522930
+    zlib           https://chromium.googlesource.com/chromium/src/third_party/zlib@456ae730017b9b4bd3371927abc82627fd51feef
+  Rust crates: the Cargo.lock of the skiamovin commit above; emsdk 4.0.7 (https://github.com/emscripten-core/emsdk).
