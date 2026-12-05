@@ -1,0 +1,1 @@
+OK   /home/debian/work/scratch/media/pk34-out/libgstreamer_android.so: 14 plugins, no GPL library symbols

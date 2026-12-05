@@ -1,0 +1,3 @@
+# The natives of libgstreamer_android.so and libfpgstreamer.so are bound by name and by registration.
+-keep class org.freedesktop.gstreamer.** { *; }
+-keep class com.app.myappname.firstparty.gstreamer.GstNativeEngine { *; }
