@@ -6,4 +6,8 @@ software it contains.
                       any later version, built without GPL or non-free components. Texts and the licences of the libraries
                       linked into the "captions" build: ffmpegkit/v9.0.2/notices/
 
+  gstreamer/          GStreamer 1.28.9 and the libraries it uses, GNU Lesser General Public License, version 2.1 or (at your option)
+                      any later version (libiconv and proxy-libintl: version 2.0 or later), with MPL-2.0, Apache-2.0, BSD-3-Clause, MIT and Zlib parts, built without GPL plugins.
+                      Texts: gstreamer/v1.28.9/notices/
+
 See NOTICE for the copyright holders and where the source of each binary is.

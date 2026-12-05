@@ -1,0 +1,13 @@
+gstreamer=1.28.9
+gstreamer_android_sdk_url=https://gstreamer.freedesktop.org/data/pkg/android/1.28.9/gstreamer-1.0-android-universal-1.28.9.tar.xz
+gstreamer_android_sdk_sha256=04ca3f41c8fc7359c4f92f3705ffee0533890b1f5ea94a49509f1ede0d241a53
+gstreamer_android_sdk_size=1020171016
+gstreamer_ios_sdk_url=https://gstreamer.freedesktop.org/data/pkg/ios/1.28.9/gstreamer-1.28.9-xcframework.tar.xz
+gstreamer_ios_sdk_sha256=935142321b865ab4abbf6a1c1a437ac234061111edbbc35d922783d17bbbf29c
+gstreamer_ios_sdk_size=1154390296
+ndk=r27d
+ndk_url=https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
+ndk_sha1_google=22105e410cf29afcf163760cc95522b9fb981121
+ndk_sha256=601246087a682d1944e1e16dd85bc6e49560fe8b6d61255be2829178c8ed15d9
+ndk_size=663956036
+cerbero=1.28.9
