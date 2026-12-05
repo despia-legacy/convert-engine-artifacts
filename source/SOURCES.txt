@@ -19,3 +19,79 @@ fribidi-68162babff4f39c4e2dc164a5e825af93bda9983.tar.gz  (GNU FriBidi 1.0.16, LG
 libiconv-4b9c27bec873392533dd3ef309cd62962a644e18.tar.gz  (GNU libiconv 1.17, library part LGPL-2.1-or-later; linked statically into the Android "captions" build only)
   upstream: https://codeload.github.com/arthenica/libiconv/tar.gz/4b9c27bec873392533dd3ef309cd62962a644e18  (tag v1.17)
   sha256 f652b492c4107e3c887d78ae8bc1295dfecca53e932bac92f053fcd4b9a1ffa7, 4393969 bytes
+
+Unmodified upstream source archives for the GStreamer 1.28.9 engine binaries (gstreamer/v1.28.9). The binaries are linked from the
+static libraries of the GStreamer project's own Android and iOS SDK (gstreamer-1.0-android-universal-1.28.9.tar.xz and
+gstreamer-1.28.9-xcframework.tar.xz, urls and sha256 in gstreamer/v1.28.9/build/UPSTREAM), which the project builds from the
+archives below with its recipes (cerbero 1.28.9, the last archive). The sha256 of the five GStreamer archives equals the .sha256sum
+the project publishes beside each file; that of every other archive equals the tarball_checksum of the cerbero 1.28.9 recipe of
+that library; the cerbero archive is a GitLab-generated one with no published checksum, its sha256 was computed from the
+downloaded bytes. The sizes are the downloaded bytes.
+
+gstreamer-1.28.9.tar.xz  (GStreamer 1.28.9 core (LGPL-2.1-or-later))
+  upstream: https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-1.28.9.tar.xz
+  sha256 6dbf744f583131a34845cc641e803843766a9ba80ce00378a9043fd6d8d5fb38, 1971604 bytes
+
+gst-plugins-base-1.28.9.tar.xz  (gst-plugins-base 1.28.9 (LGPL-2.1-or-later))
+  upstream: https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-1.28.9.tar.xz
+  sha256 c1fda668b520e6aef763c0eb962c032c9fe52bce322e8b00c69b4e9e847bddc1, 2579548 bytes
+
+gst-plugins-good-1.28.9.tar.xz  (gst-plugins-good 1.28.9 (LGPL-2.1-or-later); the flv plugin)
+  upstream: https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-1.28.9.tar.xz
+  sha256 e518cd97483706a252e95e60312a22d23dec6f5e7673af6f5bde719c3a9ca7f4, 6030788 bytes
+
+gst-plugins-bad-1.28.9.tar.xz  (gst-plugins-bad 1.28.9 (LGPL-2.1-or-later); the srt, rtmp2, mpegtsmux, voaacenc, videoparsersbad, androidmedia and opensles plugins)
+  upstream: https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-1.28.9.tar.xz
+  sha256 4a4e0b7bf84f868378c48f143a7ac3a98923b488a5b74f1a35ba46bc3c43f6b1, 8394184 bytes
+
+gst-rtsp-server-1.28.9.tar.xz  (gst-rtsp-server 1.28.9 (LGPL-2.1-or-later); the rtspclientsink plugin)
+  upstream: https://gstreamer.freedesktop.org/src/gst-rtsp-server/gst-rtsp-server-1.28.9.tar.xz
+  sha256 b87ed564d857a226a3135bd2c42eae7b40eb64031cb9cbce124722af92cc8b9d, 310464 bytes
+
+glib-2.82.4.tar.xz  (GLib 2.82.4 with GObject, GIO and GModule (LGPL-2.1-or-later))
+  upstream: https://download.gnome.org/sources/glib/2.82/glib-2.82.4.tar.xz
+  sha256 37dd0877fe964cd15e9a2710b044a1830fb1bd93652a6d0cb6b8b2dff187c709, 5556896 bytes
+
+glib-networking-2.90.0.tar.xz  (glib-networking 2.90.0, the GIO OpenSSL TLS module (LGPL-2.1-or-later with the OpenSSL exception))
+  upstream: https://download.gnome.org/sources/glib-networking/2.90/glib-networking-2.90.0.tar.xz
+  sha256 83a75e3d9c36b66ee86d3281c2fc997816101968a5126ba322b2acb9a74dd8c0, 290168 bytes
+
+libiconv-1.15.tar.gz  (GNU libiconv 1.15 (library part LGPL-2.0-or-later))
+  upstream: https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.15.tar.gz
+  sha256 ccf536620a45458d26ba83887a983b96827001e92a13847b45e4925cc8913178, 5264188 bytes
+
+proxy-libintl-0.5.tar.gz  (proxy-libintl 0.5 (LGPL-2.0-or-later))
+  upstream: https://github.com/frida/proxy-libintl/archive/refs/tags/0.5.tar.gz
+  sha256 f7a1cbd7579baaf575c66f9d99fb6295e9b0684a28b095967cfda17857595303, 13056 bytes
+
+srt-1.5.6.tar.gz  (libsrt 1.5.6 (MPL-2.0))
+  upstream: https://github.com/Haivision/srt/archive/v1.5.6.tar.gz
+  sha256 2c4980c2c4cfd142d21b829d939dc51db9c6628af5967fff62fd7290769569c7, 1785147 bytes
+
+openssl-3.5.0.tar.gz  (OpenSSL 3.5.0 (Apache-2.0))
+  upstream: https://github.com/openssl/openssl/releases/download/openssl-3.5.0/openssl-3.5.0.tar.gz
+  sha256 344d0a79f1a9b08029b0744e2cc401a43f9c90acd1044d09a530b4885a8e9fc0, 53136912 bytes
+
+vo-aacenc-0.1.3.tar.gz  (vo-aacenc 0.1.3 (Apache-2.0))
+  upstream: https://downloads.sourceforge.net/project/opencore-amr/vo-aacenc/vo-aacenc-0.1.3.tar.gz
+  sha256 e51a7477a359f18df7c4f82d195dab4e14e7414cbd48cf79cc195fc446850f36, 612463 bytes
+
+orc-0.4.42.tar.xz  (ORC 0.4.42 (BSD-3-Clause))
+  upstream: https://gstreamer.freedesktop.org/src/orc/orc-0.4.42.tar.xz
+  sha256 7ec912ab59af3cc97874c456a56a8ae1eec520c385ec447e8a102b2bd122c90c, 280792 bytes
+
+pcre2-10.42.tar.bz2  (PCRE2 10.42 (BSD-3-Clause))
+  upstream: https://github.com/PhilipHazel/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.bz2
+  sha256 8d36cd8cb6ea2a4c2bb358ff6411b0c788633a2a45dabbf1aeb4b701d1b5e840, 1799866 bytes
+
+libffi-meson-3.2.9999.5.tar.bz2  (libffi (GStreamer meson port 3.2.9999.5; MIT))
+  upstream: https://gitlab.freedesktop.org/gstreamer/meson-ports/libffi/-/archive/meson-3.2.9999.5/libffi-meson-3.2.9999.5.tar.bz2
+  sha256 b4d403932a8860589e571300e807e40bb4f7d9d2630c8ec19c29fb9e7b0fd227, 400925 bytes
+
+zlib-1.3.1.tar.gz  (zlib 1.3.1 (Zlib))
+  upstream: https://zlib.net/fossils/zlib-1.3.1.tar.gz
+  sha256 9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23, 1512791 bytes
+
+cerbero-1.28.9.tar.gz  (cerbero 1.28.9: the recipes and patches the vendor built the static libraries from (LGPL-2.1-or-later))
+  upstream: https://gitlab.freedesktop.org/gstreamer/cerbero/-/archive/1.28.9/cerbero-1.28.9.tar.gz
+  sha256 9828ad201be3a6a81ba8478e98c3262df656ea1b4e4fdb66fc25fd474408359b, 2966896 bytes

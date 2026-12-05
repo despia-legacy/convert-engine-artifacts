@@ -41,3 +41,22 @@ ffmpegkit/v9.0.2/android/{min,captions}.aar and ffmpegkit/v9.0.2/ios/{min,captio
   source and replace them in an app.
   The published build.sh is the script that produced the binaries with its comments reworded and SED (a GNU sed 4.9) required
   instead of defaulting to a path on the build machine; no other code line differs.
+
+gstreamer/v1.28.9/android.aar (the iOS xcframework is added in a later commit, under the same rules)
+  GStreamer 1.28.9 (https://gstreamer.freedesktop.org), the 14 plugins listed in gstreamer/v1.28.9/build/plugins.json (coreelements,
+  app, audioconvert, audioresample, videoconvertscale, videoparsersbad, flv, mpegtsmux, rtmp2, srt, rtspclientsink, voaacenc,
+  androidmedia, opensles) and the libraries they use, all LGPL
+  or permissive: GStreamer, gst-plugins-base, -good, -bad and gst-rtsp-server 1.28.9, GLib 2.82.4, glib-networking 2.90.0 (with its
+  OpenSSL exception), GNU libiconv 1.15 and proxy-libintl 0.5 (LGPL-2.0-or-later; verbatim texts in notices/LGPL-2.0-libiconv-COPYING.LIB.txt and notices/LGPL-2.0-proxy-libintl-COPYING.txt); libsrt 1.5.6 (MPL-2.0); OpenSSL 3.5.0 and
+  vo-aacenc 0.1.3 (Apache-2.0); ORC 0.4.42 and PCRE2 10.42 (BSD-3-Clause); libffi (MIT); zlib 1.3.1 (Zlib); on Android the NDK r27d
+  runtime (Apache-2.0 with LLVM exceptions) and the Mozilla CA bundle (MPL-2.0). No GPL plugin or library is registered or
+  linked: a52dec, dtsdec, x264 and x265, which the project's SDK also holds, are left out, and gstreamer/v1.28.9/build/check_built.py
+  fails the build if one is in. Licence texts, verbatim from the source archives (and Apache-2.0 from apache.org), in gstreamer/v1.28.9/notices/:
+  LGPL-2.1 (GStreamer, GLib and glib-networking: the LGPL-2.1-* files; glib-networking's OpenSSL exception: glib-networking-LICENSE_EXCEPTION.txt),
+  LGPL-2.0 (libiconv and proxy-libintl: the LGPL-2.0-* files), Apache-2.0.txt (OpenSSL, vo-aacenc, the NDK runtime), MPL-2.0 (libsrt, CA bundle) and the others.
+  Corresponding source (the exact archives, in this repository: source/, urls and sha256 in source/SOURCES.txt): the five GStreamer
+  archives, GLib, glib-networking, libiconv, proxy-libintl, libsrt, OpenSSL, vo-aacenc, ORC, PCRE2, libffi, zlib and cerbero 1.28.9
+  (the recipes and patches the project built the static libraries from). The libraries are linked into ONE shared library that the
+  app loads (libgstreamer_android.so), separate from the package's own code
+  (libfpgstreamer.so, build/fpgst.c): you can rebuild the shared library from this source with build/build-android.sh and the
+  steps in build/UPSTREAM, and replace it in an app. The Android AAR was built twice with identical bytes.
