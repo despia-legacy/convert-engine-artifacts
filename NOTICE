@@ -41,23 +41,3 @@ ffmpegkit/v9.0.2/android/{min,captions}.aar and ffmpegkit/v9.0.2/ios/{min,captio
   source and replace them in an app.
   The published build.sh is the script that produced the binaries with its comments reworded and SED (a GNU sed 4.9) required
   instead of defaulting to a path on the build machine; no other code line differs.
-
-skiamovin/v0.1.0-ba113f8b/ (the Skiamovin web build: wasm/skiamovin.wasm, wasm/skiamovin.js and the compiled dist/**/*.js)
-  Skiamovin 0.1.0 (https://github.com/seanghay/skiamovin, commit ba113f8bb78074e94732e7cde3f351f48fcba0da), built unmodified.
-  Copyright (c) 2026 Seanghay Yath. MIT License: skiamovin/v0.1.0-ba113f8b/LICENSE.
-  Every part of the wasm is under a permissive licence; there is no copyleft component and no source offer is required.
-  Linked into skiamovin.wasm (texts in skiamovin/v0.1.0-ba113f8b/notices/):
-    Skia m157.2 (BSD-3-Clause), via the skia-safe and skia-bindings 0.157.0 crates (MIT), with the Skia third-party
-    libraries it bundles at the commits pinned in Skia's DEPS: FreeType (FreeType Project License; the GPLv2 alternative
-    is not used), HarfBuzz (Old MIT), ICU (Unicode License v3; the GPLv3 config.guess in ICU's licence file is a build
-    script and is not linked), libpng (PNG Reference Library License), libwebp (BSD-3-Clause), libjpeg-turbo
-    (BSD-3-Clause, IJG, Zlib), Expat (MIT), zlib (Zlib), Wuffs (MIT or Apache-2.0).
-    107 Rust crates (all MIT, Apache-2.0, Zlib, Unlicense, Unicode-3.0 or an OR of those; list and texts in
-    notices/rust-crates-licences.txt), among them Taffy (MIT), Rapier (Apache-2.0), RaTeX (MIT), ttf-parser.
-    KaTeX fonts embedded by ratex-katex-fonts (SIL Open Font License 1.1, notices/KaTeX-fonts-OFL-1.1.txt).
-    Emscripten 4.0.7 runtime and glue (MIT / University of Illinois-NCSA), musl libc (MIT), libc++ / libc++abi /
-    compiler-rt (Apache-2.0 with LLVM exceptions).
-  Not in this directory: mediabunny (MPL-2.0, peer dependency), earcut (ISC), pele, perfect-freehand, shiki and
-  gl-transitions (MIT); dist/ imports them by name and the page resolves them. This repository does not redistribute them.
-  Source: https://github.com/seanghay/skiamovin/tree/ba113f8bb78074e94732e7cde3f351f48fcba0da ; the recipe is in
-  skiamovin/v0.1.0-ba113f8b/build/.
