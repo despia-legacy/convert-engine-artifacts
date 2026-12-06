@@ -95,3 +95,5 @@ zlib-1.3.1.tar.gz  (zlib 1.3.1 (Zlib))
 cerbero-1.28.9.tar.gz  (cerbero 1.28.9: the recipes and patches the vendor built the static libraries from (LGPL-2.1-or-later))
   upstream: https://gitlab.freedesktop.org/gstreamer/cerbero/-/archive/1.28.9/cerbero-1.28.9.tar.gz
   sha256 9828ad201be3a6a81ba8478e98c3262df656ea1b4e4fdb66fc25fd474408359b, 2966896 bytes
+
+patches/gst-plugins-bad-1.28.9-0001-androidmedia-avc-output-level-uses-the-level.patch  (the one modification of an archive above: gst-plugins-bad-1.28.9 sys/androidmedia/gstamcvideoenc.c, applied by gstreamer/v1.28.9/build/patch-androidmedia.sh)

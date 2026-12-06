@@ -1,1 +1,1 @@
-OK   libgstreamer_android.so (sha256 0d13225efaab1b7231ffd626d723ec73f764253f50b6aadee968d7befa41183b): 14 plugins, no GPL library symbols
+OK   libgstreamer_android.so (sha256 1c2dd0f47908d7c665308a2dadba94ab7a68689784b318b09905755dde6ab4ef): 14 plugins, no GPL library symbols

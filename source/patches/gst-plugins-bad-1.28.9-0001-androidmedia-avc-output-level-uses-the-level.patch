@@ -1,0 +1,17 @@
+The H.264 branch of caps_from_amc_format in gstamcvideoenc.c (GStreamer 1.28.9, subprojects/gst-plugins-bad/sys/androidmedia) looks the codec's output level up with
+the codec's profile number: gst_amc_avc_level_to_string (amc_profile) instead of (amc_level). The level table holds the OMX level ids, so a profile value
+is not in it (or amc_profile is unset when the codec reports no profile): the call returns NULL, "Unsupported amc level id 4096" is logged, the
+output caps fail and the pipeline stops with "Failed to handle format". Android's own software AVC encoder (c2.android.avc.encoder, the only
+H.264 encoder of an emulator image) hits it every time. One argument changed; LGPL-2.1-or-later like the file.
+
+--- a/subprojects/gst-plugins-bad/sys/androidmedia/gstamcvideoenc.c	2026-12-06 04:26:16
++++ b/subprojects/gst-plugins-bad/sys/androidmedia/gstamcvideoenc.c	2026-12-06 04:26:16
+@@ -429,7 +429,7 @@
+     }
+ 
+     if (gst_amc_format_get_int (amc_format, "level", &amc_level, NULL)) {
+-      level_string = gst_amc_avc_level_to_string (amc_profile);
++      level_string = gst_amc_avc_level_to_string (amc_level);
+       if (!level_string)
+         goto unsupported_level;
+ 

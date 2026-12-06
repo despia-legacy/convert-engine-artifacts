@@ -60,3 +60,8 @@ gstreamer/v1.28.9/android.aar (the iOS xcframework is added in a later commit, u
   app loads (libgstreamer_android.so), separate from the package's own code
   (libfpgstreamer.so, build/fpgst.c): you can rebuild the shared library from this source with build/build-android.sh and the
   steps in build/UPSTREAM, and replace it in an app. The Android AAR was built twice with identical bytes.
+  MODIFIED SOURCE: one GStreamer file, gst-plugins-bad 1.28.9 sys/androidmedia/gstamcvideoenc.c, is changed in the Android engine (one argument:
+  gst_amc_avc_level_to_string (amc_profile) becomes (amc_level), which fixes "Unsupported amc level id" on Android's software H.264 encoder).
+  The change is the patch source/patches/gst-plugins-bad-1.28.9-0001-androidmedia-avc-output-level-uses-the-level.patch (LGPL-2.1-or-later, like the
+  file); build/patch-androidmedia.sh applies it to the static libgstandroidmedia.a before build-android.sh links the shared library. Every other
+  archive in source/ is unmodified.
