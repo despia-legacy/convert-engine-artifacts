@@ -1,6 +1,6 @@
 Android NDK r27d runtime (Android only): the compiler-rt builtins (libclang_rt.builtins-aarch64-android.a) and libunwind linked
 into libgstreamer_android.so are LLVM project code under the Apache License v2.0 with LLVM Exceptions (the Apache-2.0 text is in
-Apache-2.0-openssl-vo-aacenc-ndk-runtime.txt in this folder). The exception:
+Apache-2.0.txt in this folder). The exception:
 
 ---- LLVM Exceptions to the Apache 2.0 License ----
 
