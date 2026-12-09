@@ -1,0 +1,4 @@
+OK   ios-arm64-arm64: 17 plugins, no GPL library symbols
+OK   ios-simulator-arm64: 17 plugins, no GPL library symbols
+ios-arm64: OK   GStreamer.framework is a dynamic framework
+ios-simulator: OK   GStreamer.framework is a dynamic framework

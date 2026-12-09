@@ -1,92 +1,163 @@
 {
   "schema": "despia.convert.gstreamer-plugins/1",
   "gstreamer": "1.28.9",
-  "rule": "Only these plugins are registered in the engine. Every one is LGPL (or a permissive licence). A GPL plugin (the vendor build also holds a52dec, dtsdec, x264, x265) is never listed, never registered and never linked; tests/test_gstreamer_package.py fails if one is.",
+  "rule": "Only these plugins are registered in the engine. Every one is LGPL (or a permissive licence). A GPL plugin (the vendor build also holds a52dec, dtsdec, x264, x265) is never listed, never registered and never linked; tests/test_gstreamer_package.py fails if one is. Every element the launch description names (GstSpec.java, FPGStreamer.swift) must be an element of a listed plugin of its platform: the \"elements\" of each plugin are the ones the package uses (a test checks it).",
   "plugins": {
     "android": [
       {
         "name": "coreelements",
         "license": "LGPL",
         "component": "gstreamer",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstcoreelements.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstcoreelements.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "queue"
+        ]
       },
       {
         "name": "app",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstapp.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstapp.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": []
       },
       {
         "name": "audioconvert",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstaudioconvert.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstaudioconvert.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "audioconvert"
+        ]
       },
       {
         "name": "audioresample",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstaudioresample.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstaudioresample.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "audioresample"
+        ]
       },
       {
         "name": "videoconvertscale",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstvideoconvertscale.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstvideoconvertscale.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "videoconvert"
+        ]
       },
       {
         "name": "videoparsersbad",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstvideoparsersbad.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstvideoparsersbad.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "h264parse"
+        ]
       },
       {
         "name": "flv",
         "license": "LGPL",
         "component": "gst-plugins-good",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstflv.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstflv.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "flvmux"
+        ]
       },
       {
         "name": "mpegtsmux",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstmpegtsmux.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstmpegtsmux.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "mpegtsmux"
+        ]
       },
       {
         "name": "rtmp2",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstrtmp2.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstrtmp2.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "rtmp2sink"
+        ]
       },
       {
         "name": "srt",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstsrt.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstsrt.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "srtsink"
+        ]
       },
       {
         "name": "rtspclientsink",
         "license": "LGPL",
         "component": "gst-rtsp-server",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstrtspclientsink.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstrtspclientsink.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "rtspclientsink"
+        ]
       },
       {
         "name": "voaacenc",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstvoaacenc.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstvoaacenc.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "voaacenc"
+        ]
+      },
+      {
+        "name": "rtp",
+        "license": "LGPL",
+        "component": "gst-plugins-good",
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstrtp.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "rtph264pay",
+          "rtpmp4apay",
+          "rtpmp4gpay"
+        ]
+      },
+      {
+        "name": "rtpmanager",
+        "license": "LGPL",
+        "component": "gst-plugins-good",
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstrtpmanager.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "rtpbin"
+        ]
+      },
+      {
+        "name": "udp",
+        "license": "LGPL",
+        "component": "gst-plugins-good",
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstudp.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "udpsink",
+          "udpsrc"
+        ]
       },
       {
         "name": "androidmedia",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstandroidmedia.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstandroidmedia.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "ahcsrc",
+          "amcvidenc-*"
+        ]
       },
       {
         "name": "opensles",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "GST_PLUGIN_DEFINE in libgstopensles.a of gstreamer-1.0-android-universal-1.28.9 (arm64)"
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstopensles.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "openslessrc"
+        ]
       }
     ],
     "ios": [
@@ -94,87 +165,164 @@
         "name": "coreelements",
         "license": "LGPL",
         "component": "gstreamer",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "queue"
+        ]
       },
       {
         "name": "app",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": []
       },
       {
         "name": "audioconvert",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "audioconvert"
+        ]
       },
       {
         "name": "audioresample",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "audioresample"
+        ]
       },
       {
         "name": "videoconvertscale",
         "license": "LGPL",
         "component": "gst-plugins-base",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "videoconvert"
+        ]
       },
       {
         "name": "videoparsersbad",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "h264parse"
+        ]
       },
       {
         "name": "flv",
         "license": "LGPL",
         "component": "gst-plugins-good",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "flvmux"
+        ]
       },
       {
         "name": "mpegtsmux",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "mpegtsmux"
+        ]
       },
       {
         "name": "rtmp2",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "rtmp2sink"
+        ]
       },
       {
         "name": "srt",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "srtsink"
+        ]
       },
       {
         "name": "rtspclientsink",
         "license": "LGPL",
         "component": "gst-rtsp-server",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "rtspclientsink"
+        ]
       },
       {
         "name": "voaacenc",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "voaacenc"
+        ]
+      },
+      {
+        "name": "rtp",
+        "license": "LGPL",
+        "component": "gst-plugins-good",
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "rtph264pay",
+          "rtpmp4apay",
+          "rtpmp4gpay"
+        ]
+      },
+      {
+        "name": "rtpmanager",
+        "license": "LGPL",
+        "component": "gst-plugins-good",
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "rtpbin"
+        ]
+      },
+      {
+        "name": "udp",
+        "license": "LGPL",
+        "component": "gst-plugins-good",
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "udpsink",
+          "udpsrc"
+        ]
       },
       {
         "name": "applemedia",
         "license": "LGPL",
         "component": "gst-plugins-bad",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "avfvideosrc",
+          "vtenc_h264"
+        ]
       },
       {
         "name": "osxaudio",
         "license": "LGPL",
         "component": "gst-plugins-good",
-        "license_read_from": "not yet read from the iOS binary: component licence only"
+        "license_read_from": "not yet read from the iOS binary: component licence only",
+        "elements": [
+          "osxaudiosrc"
+        ]
       }
     ]
+  },
+  "sink_needs": {
+    "$comment": "What each sink of a supported URL scheme loads by name at run time (it is not in the launch description). rtspclientsink finds its RTP payloaders and rtpbin in the registry; without them it deadlocks. A test fails when a listed platform lacks one.",
+    "rtmp2sink": [],
+    "srtsink": [],
+    "rtspclientsink": ["rtpbin", "rtph264pay", "rtpmp4apay", "rtpmp4gpay", "udpsink", "udpsrc"]
   },
   "libraries": [
     {

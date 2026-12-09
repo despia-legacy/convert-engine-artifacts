@@ -198,8 +198,9 @@ Java_com_app_myappname_firstparty_gstreamer_GstNativeEngine_nativeStart (JNIEnv 
   jclass cls;
   GstStateChangeReturn ret;
 
+  /* With a missing element gst_parse_launch still returns a partial pipeline and sets the error: refuse both. */
   s->pipeline = gst_parse_launch (launch, &err);
-  if (!s->pipeline) {
+  if (!s->pipeline || err) {
     throw_state (env, "the pipeline could not be built");
     g_clear_error (&err);
     goto fail;

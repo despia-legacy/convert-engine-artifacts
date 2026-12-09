@@ -36,11 +36,11 @@ gst-plugins-base-1.28.9.tar.xz  (gst-plugins-base 1.28.9 (LGPL-2.1-or-later))
   upstream: https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-1.28.9.tar.xz
   sha256 c1fda668b520e6aef763c0eb962c032c9fe52bce322e8b00c69b4e9e847bddc1, 2579548 bytes
 
-gst-plugins-good-1.28.9.tar.xz  (gst-plugins-good 1.28.9 (LGPL-2.1-or-later); the flv plugin)
+gst-plugins-good-1.28.9.tar.xz  (gst-plugins-good 1.28.9 (LGPL-2.1-or-later); the flv, rtp, rtpmanager, udp and osxaudio plugins)
   upstream: https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-1.28.9.tar.xz
   sha256 e518cd97483706a252e95e60312a22d23dec6f5e7673af6f5bde719c3a9ca7f4, 6030788 bytes
 
-gst-plugins-bad-1.28.9.tar.xz  (gst-plugins-bad 1.28.9 (LGPL-2.1-or-later); the srt, rtmp2, mpegtsmux, voaacenc, videoparsersbad, androidmedia and opensles plugins)
+gst-plugins-bad-1.28.9.tar.xz  (gst-plugins-bad 1.28.9 (LGPL-2.1-or-later); the srt, rtmp2, mpegtsmux, voaacenc, videoparsersbad, androidmedia, opensles and applemedia plugins)
   upstream: https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-1.28.9.tar.xz
   sha256 4a4e0b7bf84f868378c48f143a7ac3a98923b488a5b74f1a35ba46bc3c43f6b1, 8394184 bytes
 

@@ -28,12 +28,15 @@ libgstphotography-1.0.a
 libgstreamer-1.0.a
 libgstrtmp2.a
 libgstrtp-1.0.a
+libgstrtp.a
+libgstrtpmanager.a
 libgstrtsp-1.0.a
 libgstrtspclientsink.a
 libgstrtspserver-1.0.a
 libgstsdp-1.0.a
 libgstsrt.a
 libgsttag-1.0.a
+libgstudp.a
 libgstvideo-1.0.a
 libgstvideoconvertscale.a
 libgstvideoparsersbad.a

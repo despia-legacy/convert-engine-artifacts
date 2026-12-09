@@ -37,7 +37,7 @@ $TC/bin/llvm-strip --strip-unneeded -o "$OUT/libgstreamer_android.so" "$OUT/libg
 $CC -Wall -Werror -O2 -fPIC -shared $(pkg-config --cflags gstreamer-1.0) "$HERE/fpgst.c" -o "$OUT/libfpgstreamer.unstripped.so" \
   -L"$OUT" -l:libgstreamer_android.unstripped.so -llog -Wl,-soname,libfpgstreamer.so -Wl,-z,max-page-size=16384
 $TC/bin/llvm-strip --strip-unneeded -o "$OUT/libfpgstreamer.so" "$OUT/libfpgstreamer.unstripped.so"
-rm -f "$OUT/glue.o" "$OUT"/*.unstripped.so
+rm -f -- "${OUT:?}/glue.o" "${OUT:?}"/*.unstripped.so
 
 # The built libraries must hold exactly the listed plugins and no GPL library.
 SO_SHA=$(sha256sum "$OUT/libgstreamer_android.so" | cut -d' ' -f1)
