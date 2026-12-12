@@ -15,6 +15,8 @@ typedef struct {
   GstElement *pipeline;
   GstElement *sink;
   GstElement *vparse;
+  GstElement *aenc;
+  volatile gint muted;
   gchar *url;
   fpgst_live_cb live;
   fpgst_stats_cb stats;
@@ -158,6 +160,52 @@ fpgst_init (const char *ca_bundle_path)
   return gst_is_initialized () ? 1 : 0;
 }
 
+/* FC41: silence the microphone without a gap in the stream: the buffers keep their timing, their samples (S16 from audioconvert)
+ * become zero. */
+static GstPadProbeReturn
+mute_audio (GstPad * pad, GstPadProbeInfo * info, gpointer data)
+{
+  Session *s = data;
+  GstBuffer *b;
+  GstMapInfo map;
+  if (!g_atomic_int_get (&s->muted))
+    return GST_PAD_PROBE_OK;
+  b = gst_buffer_make_writable (GST_PAD_PROBE_INFO_BUFFER (info));
+  GST_PAD_PROBE_INFO_DATA (info) = b;
+  if (gst_buffer_map (b, &map, GST_MAP_WRITE)) {
+    memset (map.data, 0, map.size);
+    gst_buffer_unmap (b, &map);
+  }
+  return GST_PAD_PROBE_OK;
+}
+
+/* FC41: a live change to an element the package names (cam, venc, aenc), or the mute flag ("aenc", "fp-mute"). 1 when set. */
+static int
+set_on (Session * s, const char *element, const char *property, const char *value)
+{
+  GstElement *e;
+  if (!s || !element || !property || !value)
+    return 0;
+  if (!strcmp (element, "aenc") && !strcmp (property, "fp-mute")) {
+    if (!s->aenc)
+      return 0;
+    g_atomic_int_set (&s->muted, !strcmp (value, "true"));
+    return 1;
+  }
+  if (strcmp (element, "venc") && strcmp (element, "cam") && strcmp (element, "aenc"))
+    return 0;
+  e = gst_bin_get_by_name (GST_BIN (s->pipeline), element);
+  if (!e)
+    return 0;
+  if (!g_object_class_find_property (G_OBJECT_GET_CLASS (e), property)) {
+    gst_object_unref (e);
+    return 0;
+  }
+  gst_util_set_object_arg (G_OBJECT (e), property, value);
+  gst_object_unref (e);
+  return 1;
+}
+
 static void
 fail (char *error, size_t len, const char *text)
 {
@@ -208,6 +256,12 @@ fpgst_start (const char *launch, const char *prop, const char *url, fpgst_live_c
     gst_pad_add_probe (pad, GST_PAD_PROBE_TYPE_BUFFER, count_frames, s, NULL);
     gst_object_unref (pad);
   }
+  s->aenc = gst_bin_get_by_name (GST_BIN (s->pipeline), "aenc");
+  if (s->aenc) {
+    GstPad *pad = gst_element_get_static_pad (s->aenc, "sink");
+    gst_pad_add_probe (pad, GST_PAD_PROBE_TYPE_BUFFER, mute_audio, s, NULL);
+    gst_object_unref (pad);
+  }
   if (gst_element_set_state (s->pipeline, GST_STATE_PLAYING) == GST_STATE_CHANGE_FAILURE) {
     fail (error, error_len, "the pipeline could not start");
     goto bad;
@@ -222,6 +276,8 @@ bad:
       gst_object_unref (s->sink);
     if (s->vparse)
       gst_object_unref (s->vparse);
+    if (s->aenc)
+      gst_object_unref (s->aenc);
     gst_object_unref (s->pipeline);
   }
   g_free (s->url);
@@ -241,7 +297,15 @@ fpgst_stop (void *session)
   gst_object_unref (s->sink);
   if (s->vparse)
     gst_object_unref (s->vparse);
+  if (s->aenc)
+    gst_object_unref (s->aenc);
   gst_object_unref (s->pipeline);
   g_free (s->url);
   g_free (s);
+}
+
+int
+fpgst_set (void *session, const char *element, const char *property, const char *value)
+{
+  return set_on (session, element, property, value);
 }

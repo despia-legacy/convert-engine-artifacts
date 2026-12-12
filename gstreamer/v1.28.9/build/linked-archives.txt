@@ -39,6 +39,7 @@ libgsttag-1.0.a
 libgstudp.a
 libgstvideo-1.0.a
 libgstvideoconvertscale.a
+libgstvideofilter.a
 libgstvideoparsersbad.a
 libgstvoaacenc.a
 libiconv.a

@@ -10,7 +10,9 @@
         "component": "gstreamer",
         "license_read_from": "GST_PLUGIN_DEFINE in libgstcoreelements.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
         "elements": [
-          "queue"
+          "queue",
+          "tee",
+          "filesink"
         ]
       },
       {
@@ -48,12 +50,22 @@
         ]
       },
       {
+        "name": "videofilter",
+        "license": "LGPL",
+        "component": "gst-plugins-good",
+        "license_read_from": "GST_PLUGIN_DEFINE in libgstvideofilter.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
+        "elements": [
+          "videoflip"
+        ]
+      },
+      {
         "name": "videoparsersbad",
         "license": "LGPL",
         "component": "gst-plugins-bad",
         "license_read_from": "GST_PLUGIN_DEFINE in libgstvideoparsersbad.a of gstreamer-1.0-android-universal-1.28.9 (arm64)",
         "elements": [
-          "h264parse"
+          "h264parse",
+          "h265parse"
         ]
       },
       {
@@ -118,7 +130,8 @@
         "elements": [
           "rtph264pay",
           "rtpmp4apay",
-          "rtpmp4gpay"
+          "rtpmp4gpay",
+          "rtph265pay"
         ]
       },
       {
@@ -167,7 +180,9 @@
         "component": "gstreamer",
         "license_read_from": "not yet read from the iOS binary: component licence only",
         "elements": [
-          "queue"
+          "queue",
+          "tee",
+          "filesink"
         ]
       },
       {
@@ -210,7 +225,8 @@
         "component": "gst-plugins-bad",
         "license_read_from": "not yet read from the iOS binary: component licence only",
         "elements": [
-          "h264parse"
+          "h264parse",
+          "h265parse"
         ]
       },
       {
@@ -275,7 +291,8 @@
         "elements": [
           "rtph264pay",
           "rtpmp4apay",
-          "rtpmp4gpay"
+          "rtpmp4gpay",
+          "rtph265pay"
         ]
       },
       {
@@ -304,7 +321,8 @@
         "license_read_from": "not yet read from the iOS binary: component licence only",
         "elements": [
           "avfvideosrc",
-          "vtenc_h264"
+          "vtenc_h264",
+          "vtenc_h265"
         ]
       },
       {
@@ -322,7 +340,7 @@
     "$comment": "What each sink of a supported URL scheme loads by name at run time (it is not in the launch description). rtspclientsink finds its RTP payloaders and rtpbin in the registry; without them it deadlocks. A test fails when a listed platform lacks one.",
     "rtmp2sink": [],
     "srtsink": [],
-    "rtspclientsink": ["rtpbin", "rtph264pay", "rtpmp4apay", "rtpmp4gpay", "udpsink", "udpsrc"]
+    "rtspclientsink": ["rtpbin", "rtph264pay", "rtph265pay", "rtpmp4apay", "rtpmp4gpay", "udpsink", "udpsrc"]
   },
   "libraries": [
     {

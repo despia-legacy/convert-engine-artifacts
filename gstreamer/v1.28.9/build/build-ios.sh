@@ -34,8 +34,8 @@ for d in "$XCF"/ios-*-simulator; do [ -d "$d" ] && SIMSLICE=$d; done
   for p in $PLUGINS; do echo "  gst_plugin_${p}_register ();"; done
   echo '}'
 } > "$OUT/glue.c"
-# Exported: only the engine's three entry points. Everything else of GStreamer stays inside the framework.
-printf '_fpgst_init\n_fpgst_start\n_fpgst_stop\n' > "$OUT/exports.txt"
+# Exported: only the engine's four entry points (fpgst_set: FC41). Everything else of GStreamer stays inside the framework.
+printf '_fpgst_init\n_fpgst_start\n_fpgst_stop\n_fpgst_set\n' > "$OUT/exports.txt"
 U=""; for p in $PLUGINS; do U="$U -Wl,-u,_gst_plugin_${p}_register"; done
 : > "$OUT/check.txt"; : > "$OUT/SHA256SUMS"
 

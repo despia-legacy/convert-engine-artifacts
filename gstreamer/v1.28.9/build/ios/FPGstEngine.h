@@ -26,6 +26,10 @@ void *fpgst_start (const char *launch, const char *url_property, const char *url
 /* Stops and frees a session; callbacks stop before it returns. */
 void fpgst_stop (void *session);
 
+/* FC41: changes a property of a named element of a running session (cam, venc, aenc; the value as gst-launch would read it), or
+ * mutes the microphone with element "aenc", property "fp-mute", value "true" or "false". Returns 1 when set. */
+int fpgst_set (void *session, const char *element, const char *property, const char *value);
+
 #ifdef __cplusplus
 }
 #endif
